@@ -1,0 +1,57 @@
+# Unreal Engine generated files
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+
+# Local IDE and editor files
+/.vs/
+*.sln
+*.suo
+*.user
+*.userosscache
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.VC.opendb
+.idea/
+.vscode/
+
+# Build and packaged output
+/Build/
+/Releases/
+/Packaged/
+/Saved/StagedBuilds/
+
+# Project content assets are intentionally excluded for this code-focused repo
+/Content/
+
+# Unreal autosaves, backups, and logs
+*.log
+*.tmp
+*.cache
+*.bak
+*.autosave
+
+# Visual Studio and Rider caches
+/.vsconfig
+*.DotSettings.user
+
+# Plugin generated files
+/Plugins/**/Binaries/
+/Plugins/**/Content/
+/Plugins/**/Intermediate/
+/Plugins/**/Saved/
+/Plugins/**/DerivedDataCache/
+
+# Keep plugin source, descriptors, and lightweight resources
+!/Plugins/**/*.uplugin
+!/Plugins/**/Content/
+!/Plugins/**/Content/**
+!/Plugins/**/Source/**
+!/Plugins/**/Resources/**
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
