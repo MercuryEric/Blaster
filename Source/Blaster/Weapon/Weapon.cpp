@@ -6,11 +6,12 @@
 #include "Components/SphereComponent.h"
 #include "Components/WidgetComponent.h"
 #include "Blaster/Character/BlasterCharacter.h" 
+#include "Net/UnrealNetwork.h"
 
 // Sets default values
 AWeapon::AWeapon()
 {
- 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = false;
 	SetReplicates(true);
 
@@ -39,7 +40,7 @@ void AWeapon::BeginPlay()
 	if (HasAuthority())
 	{
 		AreaSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-		AreaSphere->SetCollisionResponseToChannel(ECollisionChannel::ECC_Pawn,ECollisionResponse::ECR_Overlap);
+		AreaSphere->SetCollisionResponseToChannel(ECollisionChannel::ECC_Pawn, ECollisionResponse::ECR_Overlap);
 		AreaSphere->OnComponentBeginOverlap.AddDynamic(this, &AWeapon::OnSphereOverlap);
 		AreaSphere->OnComponentEndOverlap.AddDynamic(this, &AWeapon::OnSphereEndOverlap);
 
@@ -49,7 +50,14 @@ void AWeapon::BeginPlay()
 	{
 		PickUpWidget->SetVisibility(false);
 	}
-	
+
+}
+
+
+void AWeapon::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
 }
 
 void AWeapon::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
@@ -71,18 +79,57 @@ void AWeapon::OnSphereEndOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 	}
 }
 
-// Called every frame
-void AWeapon::Tick(float DeltaTime)
+void AWeapon::OnRep_WeaponState()
 {
-	Super::Tick(DeltaTime);
-
+	switch (WeaponState)
+	{
+		/*	case EWeaponState::EWS_Initial:
+				break;*/
+	case EWeaponState::EWS_Equipped:
+		ShowPickUpWidget(false);
+		//WeaponMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		//AreaSphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		break;
+		/*case EWeaponState::EWS_Dropped:
+			ShowPickUpWidget(true);
+			WeaponMesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+			AreaSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+			break;
+		case EWeaponState::EWS_MAX:
+			break;
+		default:
+			break;*/
+	}
 }
+
 
 void AWeapon::ShowPickUpWidget(bool bShowWidget)
 {
 	if (PickUpWidget)
 	{
 		PickUpWidget->SetVisibility(bShowWidget);
+	}
+}
+
+void AWeapon::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	DOREPLIFETIME(AWeapon, WeaponState);
+}
+
+
+void AWeapon::SetWeaponState(EWeaponState NewState)
+{
+	WeaponState = NewState;
+	switch (WeaponState)
+	{
+	case EWeaponState::EWS_Equipped:
+		ShowPickUpWidget(false);
+		AreaSphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		break;
+
+
 	}
 }
 

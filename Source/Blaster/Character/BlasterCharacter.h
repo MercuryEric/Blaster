@@ -26,6 +26,10 @@ public:
 
 	virtual void PostInitializeComponents() override;
 
+
+	bool IsWeaponEquipped();
+	bool IsAiming();
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -35,6 +39,9 @@ protected:
 	void LookUp(float Value);
 
 	void EquipButton();
+	void CrouchButtonPressed();
+	void AimButtonPressed();
+	void AimButtonReleased();
 
 
 private:
@@ -55,6 +62,9 @@ private:
 
 	UPROPERTY(VisibleAnywhere, Category = "Combat")
 	class UCombatComponent* CombatComponent;
+
+	UFUNCTION(Server, Reliable)
+	void ServerEquipButtonPressed();
 
 
 };
